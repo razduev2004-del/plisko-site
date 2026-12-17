@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мышление на уроках биологии: проекты и ИТ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233A7059'/%3E%3Cpath d='M16 25V12M16 17c-5 0-8-3-8-8 5 0 8 3 8 8zm0 2c0-4 3-7 8-7 0 5-3 7-8 7z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFCF7;--ink:#2B2A2E;--mute:#5A565E;--accent:#3A7059;--pink:#F5E3E2;--sage:#E6EEE8;--lav:#DDDEE8;--peach:#FBEBE0;--line:#D9D4DC}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Open Sans",Calibri,system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,"Open Sans",sans-serif;line-height:1.25;margin:0 0 .6em}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,252,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 16px Montserrat,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:34px;height:34px}
+.nav a.l{font-size:16px;text-decoration:none;color:var(--ink);padding:6px 4px;border-bottom:2px solid transparent}
+.nav a.l:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:860px){.nav .wrap{overflow-x:auto;gap:16px}.nav a.l{white-space:nowrap}}
+
+
+.hero{position:relative;background:var(--lav);overflow:hidden;margin:20px auto 0;max-width:1080px;border-radius:28px}
+.hero::before{content:"";position:absolute;inset:0;background:url(irises.png) right 4% bottom 0/auto 85% no-repeat;opacity:.22}
+.hero .in{position:relative;padding:72px 56px 64px;max-width:760px}
+.hero small{display:block;font-size:16px;color:var(--mute);margin-bottom:18px}
+.hero h1{font-size:clamp(28px,4.4vw,44px)}
+.hero p{color:var(--mute);margin:0 0 20px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:600}
+.btn:hover{background:#3a3e70}
+@media(max-width:700px){.hero .in{padding:40px 24px}}
+
+
+.card{margin:28px auto;max-width:1080px;border-radius:28px;padding:48px 56px}
+.card h2{font-size:clamp(24px,3vw,32px)}
+.pink{background:var(--pink)}.sage{background:var(--sage)}.lav{background:var(--lav)}.peach{background:var(--peach)}.plain{background:#fff;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.card{padding:32px 24px;margin:20px 12px}.two{grid-template-columns:1fr}}
+.card ul{padding-left:22px;margin:0 0 .8em}.card li{margin-bottom:.5em}
+figure{margin:0}figure img{max-width:100%;border-radius:18px;display:block;margin:auto}
+figcaption{font-size:16px;color:var(--mute);margin-top:10px;text-align:center}
+
+
+.tree{text-align:center}
+.root{display:inline-block;background:#fff;border-radius:16px;padding:14px 28px;font:700 18px Montserrat,sans-serif;box-shadow:0 2px 10px rgba(43,42,46,.08)}
+.stem{width:2px;height:24px;background:var(--mute);margin:0 auto}
+.branch{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:2px solid var(--mute);padding-top:0;margin:0 12%}
+.col{position:relative;padding-top:24px}
+.col::before{content:"";position:absolute;top:0;left:50%;width:2px;height:24px;background:var(--mute)}
+.node{border-radius:14px;padding:14px 10px;font-weight:600}
+.tool{margin-top:12px;border-radius:14px;padding:12px 10px;font-size:16px;background:rgba(255,255,255,.7)}
+.n1{background:var(--pink)}.n2{background:var(--sage)}.n3{background:var(--peach)}.n4{background:var(--lav)}
+@media(max-width:820px){.branch{grid-template-columns:1fr 1fr;margin:0}.col:nth-child(n+3){margin-top:8px}}
+
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:17px}
+th{background:var(--accent);color:#fff;font-family:Montserrat,sans-serif;font-size:16px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+
+
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:200px 1fr 36px;gap:12px;align-items:center;font-size:17px}
+.bar i{display:block;height:28px;border-radius:8px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.bars.on .bar i{transform:scaleX(1)}
+@media(max-width:700px){.bar{grid-template-columns:120px 1fr 28px;font-size:15px}}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.steps div{background:rgba(255,255,255,.7);border-radius:16px;padding:14px 16px;font-size:16px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+
+
+.vid{background:#000;border-radius:18px;overflow:hidden}
+.vid video{width:100%;display:block}
+
+
+.q{background:#fff;border-radius:18px;padding:22px 26px;margin-bottom:16px}
+.q h3{font-size:19px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:12px 16px;margin-bottom:8px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:#3C7A55;background:#E3F1E8}.opt.bad{border-color:#A9473F;background:#F8E2DF}
+.opt:disabled{cursor:default}
+.fb{min-height:1.4em;font-size:16px;color:var(--mute);margin:6px 0 0}
+.score{font:700 20px Montserrat,sans-serif;margin-top:8px}
+.reset{font:inherit;margin-left:12px;padding:6px 16px;border-radius:999px;border:2px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
+
+
+.fin{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.fin div{background:rgba(255,255,255,.7);border-radius:16px;padding:16px 20px}
+.fin b{display:block;font-family:Montserrat,sans-serif;font-size:17px;margin-bottom:4px}
+@media(max-width:700px){.fin{grid-template-columns:1fr}}
+
+footer{text-align:center;color:var(--mute);font-size:15px;padding:24px 24px 48px}
+.page{display:none}.page.on{display:block}
+.nav a.l.cur{border-color:var(--accent);color:var(--accent);font-weight:600}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.steps4 a{display:block;background:rgba(255,255,255,.75);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.45}
+.steps4 a:hover{background:#fff}.steps4 b{display:block;font:700 28px Montserrat,sans-serif;color:var(--accent)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.nums div{background:rgba(255,255,255,.75);border-radius:18px;padding:22px 10px}
+.nums b{font-size:34px;display:block;font:700 40px Montserrat,sans-serif;color:var(--accent)}
+.files{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.file{background:#fff;border-radius:18px;padding:22px 26px}.file h3{font-size:19px;margin-bottom:8px}
+.file a.btn{margin:6px 8px 0 0;padding:9px 20px;font-size:16px}
+.file a.btn.o{background:none;border:2px solid var(--accent);color:var(--accent);padding:7px 18px}
+.tag{display:inline-block;font-size:14px;background:#fff;border-radius:999px;padding:3px 12px;margin-right:6px;color:var(--mute)}
+.mod{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:12px}
+.mod div{background:rgba(255,255,255,.75);border-radius:18px;padding:18px 22px}
+.mod h3{font-size:18px;margin-bottom:6px}
+@media(max-width:820px){.steps4,.nums{grid-template-columns:1fr 1fr}.files,.mod{grid-template-columns:1fr}}
+
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:20px}.plist>div{background:rgba(255,255,255,.7);border-radius:18px;padding:20px 24px}
+.plist h3{font-size:18px;margin-bottom:8px}.plist ul{padding-left:20px;margin:0}.plist li{margin-bottom:4px;font-size:16px}
+.gal-wrap{display:flex;align-items:center;gap:8px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;min-width:0;flex:1}
+.gal a{flex:0 0 auto;scroll-snap-align:start;height:440px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.gal img{height:100%;width:auto;display:block}
+.arr{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);font-size:26px;line-height:1;cursor:pointer}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.shots figure{background:#fff;border-radius:14px;padding:10px}.shots img{width:100%;height:auto;border-radius:8px}
+@media(max-width:820px){.plist,.shots{grid-template-columns:1fr}.gal a{height:340px}}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}.awards img{width:100%;height:220px;object-fit:cover;border-radius:12px;display:block;box-shadow:0 1px 6px rgba(0,0,0,.12)}@media(max-width:820px){.awards{grid-template-columns:1fr}}
+.node{font-size:15px}
+
+:root{--mute:#3F4C45}
+.hero small{font-size:17px}figcaption{font-size:17px}.tool{font-size:17px}.fb{font-size:17px}.tag{font-size:15px;color:var(--mute)}
+.nav a.l{font-size:17px}
+@media(max-width:820px){
+ .nav .wrap{height:auto;flex-wrap:wrap;padding:8px 14px;gap:2px 14px;overflow:visible}
+ .logo{width:100%;margin:0;font-size:15px}
+ .nav a.l{font-size:15px;padding:4px 2px;white-space:nowrap}
+ html{scroll-padding-top:110px}
+ .hero .d4,.hero .d6{display:none}
+ .hero .in{padding:40px 22px 90px}
+ .hero small{font-size:16px}
+ .d1{width:300px;left:-130px;bottom:-170px}
+ body{font-size:17px}
+}
+.refs{padding-left:24px;margin:0}.refs li{margin-bottom:10px;font-size:16px;line-height:1.5}
+#author p,#p-research .card p,#p-module .card>p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+#author ul{text-align:left}
+.sub{font:700 22px Montserrat,sans-serif;margin:32px auto 0;max-width:1080px;padding:0 56px}
+@media(max-width:820px){.sub{padding:0 24px}}
+
+:root{--bg:#F8F5EC;--ink:#26332C;--mute:#55655C;--accent:#3A7059;--line:#DAD6C6;--pink:#F1ECD8;--sage:#DDEAD9;--lav:#FFFFFF;--peach:#EAF1DA}
+body{font-family:"DM Sans",Calibri,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.logo,.root,th,.nums b,.steps4 b,.score,.fin b,.sub{font-family:"DM Sans",sans-serif;font-weight:500}
+.nav{background:rgba(248,245,236,.95)}
+.logo{font-weight:700}
+.hero{background:var(--bg);min-height:460px;border-radius:28px;overflow:hidden}
+.hero::before{content:none}
+.hero .in{padding:84px 56px 80px;max-width:700px}
+.hero h1{font-weight:500;font-size:clamp(28px,4vw,42px)}
+.hero .d{position:absolute;pointer-events:none;height:auto}
+.d1{width:420px;left:-170px;bottom:-230px}.d2{width:520px;right:-170px;top:-170px}
+.d3{width:230px;right:7%;top:130px;transform:rotate(8deg)}.d4{width:120px;left:14px;top:8px}
+.d5{width:130px;right:300px;top:-6px}.d6{width:120px;right:34px;bottom:34px}.d7{width:170px;right:260px;bottom:-6px}
+@media(max-width:820px){.hero .d3,.hero .d5,.hero .d7{display:none}.hero .in{padding:56px 24px}.d2{width:320px}}
+.btn,th{background:var(--accent)}.btn:hover{background:#2c5946}
+.file a.btn.o{background:none}
+.card{position:relative;padding:48px 56px}
+.card h2{font-weight:500}
+.card::after{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;background-position:center}
+#p-home section:nth-child(2)::after{right:26px;top:-24px;width:110px;height:110px;background-image:url(deco/image17.png)}
+#p-home section:nth-child(3)::after{right:30px;bottom:-4px;width:130px;height:130px;background-image:url(deco/image31.png);background-position:bottom}
+#p-home section:nth-child(4)::after{left:-14px;bottom:-14px;width:90px;height:150px;background-image:url(deco/image29.png);background-position:bottom;display:none}
+#p-work section:nth-child(1)::after{right:24px;top:-34px;width:130px;height:130px;background-image:url(deco/image13.png)}
+#p-work section:nth-child(2)::after{right:22px;bottom:-14px;width:110px;height:110px;background-image:url(deco/image23.png);display:none}
+#p-module section:nth-child(1)::after{right:24px;top:-30px;width:120px;height:120px;background-image:url(deco/image11.png)}
+#p-module section:nth-child(3)::after{right:24px;top:-30px;width:110px;height:110px;background-image:url(deco/image19.png)}
+#p-module section:nth-child(4)::after{right:30px;top:-26px;width:110px;height:110px;background-image:url(deco/image17.png)}
+#p-check section:nth-child(1)::after{right:28px;top:-30px;width:110px;height:110px;background-image:url(deco/image19.png)}
+#p-check section:nth-child(3)::after{right:24px;top:-30px;width:120px;height:120px;background-image:url(deco/image15.png)}
+#p-research section:nth-child(1)::after{right:30px;top:-26px;width:110px;height:110px;background-image:url(deco/image17.png)}
+#p-research section:nth-child(3)::after{right:30px;bottom:-4px;width:150px;height:130px;background-image:url(deco/image56.png);background-position:bottom;display:none}
+@media(max-width:820px){.card::after{opacity:.5;width:70px!important;height:70px!important}}
+.steps4 b{display:block;background:var(--accent);color:#fff;border-radius:8px;width:46px;height:46px;line-height:46px;text-align:center;font-size:22px;margin-bottom:8px}
+.nums b{font-size:34px;color:var(--accent);font-weight:500}
+.node{background-size:100% 100%!important;background-repeat:no-repeat;padding:20px 12px;border-radius:0;font-weight:500}
+.n1{background-image:url(deco/image45.png)!important;background-color:transparent!important;color:#fff}
+.n2{background-image:url(deco/image51.png)!important;background-color:transparent!important}
+.n3{background-image:url(deco/image49.png)!important;background-color:transparent!important;color:#fff}
+.n4{background-image:url(deco/image45.png)!important;background-color:transparent!important;color:#fff;filter:hue-rotate(-20deg)}
+.tool{background:#fff}
+.root{background:var(--accent);color:#fff}
+.stem,.col::before{background:var(--mute)}.branch{background:none}
+.bar i{background:var(--accent)}
+table{box-shadow:0 1px 0 var(--line)}
+.q,.file,.mod div{box-shadow:none}
+footer{padding-top:40px}
+</style>
+
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#home" aria-label="На главную">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3A7059"/><path d="M16 25V12M16 17c-5 0-8-3-8-8 5 0 8 3 8 8zm0 2c0-4 3-7 8-7 0 5-3 7-8 7z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Биология и мышление</a>
+ <a class="l" data-p="home" href="#home">Главная</a>
+ <a class="l" data-p="work" href="#work">Выпускная работа</a>
+ <a class="l" data-p="module" href="#module">Учебный модуль</a>
+ <a class="l" data-p="check" href="#check">Самоконтроль</a>
+ <a class="l" data-p="research" href="#research">Исследование</a>
+</div></header>
+<main>
+
+<div class="page" id="p-home">
+ <section class="hero"><img class="d d1" src="deco/image1.png" alt=""><img class="d d2" src="deco/image3.png" alt=""><img class="d d3" src="deco/image9.png" alt=""><img class="d d4" src="deco/image11.png" alt=""><img class="d d5" src="deco/image19.png" alt=""><img class="d d6" src="deco/image17.png" alt=""><img class="d d7" src="deco/image31.png" alt=""><div class="in">
+  <small>БГПУ имени Максима Танка</small>
+  <h1>Формирование компетенций мышления учащихся 7–9 классов на уроках биологии</h1>
+  <p>Проекты на уроках биологии: ученики берут вопрос из жизни, собирают данные и делают вывод только по ним</p>
+  <p><strong>Автор:</strong> Плиско Е. В., магистрант</p>
+  <a class="btn" href="#module">Открыть учебный модуль</a>
+ </div></section>
+ <section class="card pink"><h2>Что где найти</h2>
+  <div class="steps4">
+   <a href="#research"><b>1</b>Цель, задачи и гипотеза исследования</a>
+   <a href="#module"><b>2</b>Структура компетенций мышления, этапы и 25 проектов</a>
+   <a href="#work"><b>3</b>Реферат, презентация и видео о почве</a>
+   <a href="#check"><b>4</b>Тест, ситуации и задание на последовательность</a>
+  </div></section>
+ <section class="card sage"><h2>Исследование в цифрах</h2>
+  <div class="nums"><div><b>25</b>проектов для 7–9 классов</div><div><b>89</b>учащихся в эксперименте</div><div><b>6</b>показателей, шкала 0–2 балла</div><div><b>28,0 → 20,0%</b>низкий уровень в экспериментальной группе</div></div>
+  <p style="margin:20px 0 0;color:var(--mute)">Экспериментальная группа: 50 учащихся, контрольная: 39. Школа № 83 г. Минска.</p>
+  <p style="margin:12px 0 0"><a href="#research">Об исследовании</a></p></section>
+ <section class="card lav" id="author"><h2>Об авторе</h2>
+  <p>Меня зовут Екатерина Валерьевна Плиско. Я учитель-практик (специальность «Биология и химия») и магистрант Белорусского государственного педагогического университета имени Максима Танка. Научный руководитель: Сиренко Светлана Николаевна, кандидат педагогических наук, доцент.</p>
+  <p>Проекты прошли апробацию в гимназии № 2 г. Минска (есть акт о внедрении). Опытно-экспериментальная работа проведена в школе № 83 г. Минска. По теме исследования у меня две публикации в соавторстве с научным руководителем.</p>
+  <h3 style="margin-top:20px">Конкурсы и конференции</h3>
+  <ul><li>Республиканский конкурс инновационных проектов «100 идей для Беларуси».</li>
+  <li>Конкурс стендовых докладов «Межпредметные проекты для школьников»: диплом I степени и диплом II степени финалиста.</li>
+  <li>Конференция «Современные тенденции в системе непрерывного естественно-научного образования»: сертификат участника.</li></ul>
+  <div class="awards">
+   <a href="proj/award1.jpg" target="_blank" rel="noopener"><img src="proj/award1.jpg" alt="Диплом I степени конкурса стендовых докладов"></a>
+   <a href="proj/award2.jpg" target="_blank" rel="noopener"><img src="proj/award2.jpg" alt="Диплом II степени, Декада студенческой науки 2025"></a>
+   <a href="proj/award3.jpg" target="_blank" rel="noopener"><img src="proj/award3.jpg" alt="Сертификат участника конференции"></a>
+  </div></section>
+ <section class="card peach" id="actual"><div class="two">
+  <div><h2>О чём работа</h2>
+   <ul><li>Подростку нужно уметь проверять утверждения фактами и заранее оценивать последствия своего решения.</li>
+   <li>Цифровые инструменты помогают собирать и анализировать данные: таблицы, диаграммы, облачные документы.</li></ul>
+   <p>Источник: <a href="https://www.oecd.org/pisa/" target="_blank" rel="noopener">исследование PISA (OECD)</a></p></div>
+  <figure><img src="cycle.gif" alt="Цикл исследования: поиск, план, фиксация, данные, защита" width="900" height="600"><figcaption>Цикл исследования: поиск, план, фиксация, данные, защита</figcaption></figure>
+ </div></section>
+</div>
+
+<div class="page" id="p-work">
+ <section class="card lav"><h2>Выпускная работа</h2>
+  <p>Материалы исследования можно открыть или скачать.</p>
+  <div class="files">
+   <div class="file"><h3>Реферат</h3><p>Теоретическая часть, комплекс проектов, цифровые инструменты.</p>
+    <a class="btn" href="Реферат_Плиско.pdf" target="_blank" rel="noopener">Открыть PDF</a><a class="btn o zo" href="Реферат_Плиско.docx" target="_blank" rel="noopener">Word</a></div>
+   <div class="file"><h3>Презентация</h3><p>Презентация по теме исследования.</p>
+    <a class="btn" href="Презентация_Плиско.pdf" target="_blank" rel="noopener">Открыть PDF</a><a class="btn o zo" href="Презентация_Плиско.pptx" target="_blank" rel="noopener">Скачать PPTX</a></div>
+  </div></section>
+ 
+ <section class="card lav" id="yt"><h2>Видео: состояние почвы</h2>
+  <p>Видеоматериал на YouTube о состоянии почвы. Он связан с проектами о растениях и солеустойчивости клумбы. Для просмотра нужен интернет.</p>
+  <div class="zo" style="position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;margin-bottom:16px;background:#000"><iframe src="https://www.youtube.com/embed/8d7BwAyz_rQ" title="Видео о состоянии почвы" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <a class="btn" href="https://youtu.be/8d7BwAyz_rQ" target="_blank" rel="noopener">Смотреть видео на YouTube</a></section>
+</div>
+
+<div class="page" id="p-module">
+ <section class="card sage" id="competence">
+  <h2>Компетенции мышления: структура</h2>
+  <p>В структуре три компонента. Каждый раскрыт через два наблюдаемых показателя, которые оцениваются от 0 до 2 баллов. Сумма баллов (от 0 до 12) определяет уровень: низкий, средний или высокий.</p>
+  <div class="tree"><div class="root">Компетенции мышления</div><div class="stem"></div>
+   <div class="branch" style="grid-template-columns:repeat(3,1fr);margin:0 8%">
+    <div class="col"><div class="node n1">Мотивационно-ценностный</div><div class="tool">Самостоятельность выбора<br>Адресность результата</div></div>
+    <div class="col"><div class="node n2">Операционный</div><div class="tool">Опора на данные<br>Прогноз последствий</div></div>
+    <div class="col"><div class="node n3">Рефлексивно-поведенческий</div><div class="tool">Ответственность за свою часть<br>Рефлексия отношения</div></div>
+   </div></div>
+ </section>
+ <section class="card peach" id="stages"><h2>Этапы исследования, мышление и ИТ</h2>
+  <div class="scroll"><table>
+   <tr><th>Этап</th><th>Мыслительная операция</th><th>Информационные технологии</th></tr>
+   <tr><td>Проблематизация</td><td>Оценка источников</td><td>Поиск, электронные библиотеки</td></tr>
+   <tr><td>Гипотеза и план</td><td>Причинно-следственные связи</td><td>Облачные документы, онлайн-доски</td></tr>
+   <tr><td>Наблюдение</td><td>Сравнение, классификация</td><td>Фото и видео, электронные таблицы</td></tr>
+   <tr><td>Анализ данных</td><td>Обобщение, вывод</td><td>Электронные таблицы, диаграммы</td></tr>
+   <tr><td>Презентация</td><td>Аргументация, рефлексия</td><td>Moodle, графические редакторы</td></tr>
+  </table></div>
+  </section>
+ <section class="card lav" id="projects"><h2>Moodle и комплекс проектов</h2>
+  <div class="two"><div>
+   <p>Методическое сопровождение проектов размещено в системе Moodle: организационно-методический раздел и разделы проектов по направлениям воспитания.</p>
+   <p><strong>В каждом проекте:</strong> аннотация, рекомендации учителю, тест для ученика, форум.</p></div>
+   <figure><img src="kids.png" alt="Ученики высаживают растение" width="600" height="370"></figure></div>
+  <h3 style="margin-top:32px">25 проектов по классам</h3>
+  <div class="bars" id="bars">
+   <div class="bar"><span>7 класс</span><i style="width:75%"></i><b>6</b></div>
+   <div class="bar"><span>7–8 классы</span><i style="width:100%"></i><b>8</b></div>
+   <div class="bar"><span>8 класс</span><i style="width:87.5%"></i><b>7</b></div>
+   <div class="bar"><span>9 класс</span><i style="width:50%"></i><b>4</b></div>
+  </div>
+  <p style="margin:16px 0 0;color:var(--mute)">Проекты охватывают четыре направления воспитания и соотнесены с Целями устойчивого развития ООН.</p></section>
+ <section class="card pink"><h2>25 проектов комплекса</h2>
+  <p>Каждый проект заканчивается продуктом для конкретного адресата: памяткой, планом, рейтингом, картой.</p>
+  <div class="plist">
+   <div><h3>7 класс <span class="tag">6</span></h3><ul><li>Кошки и микробы: опасность или миф?</li><li>Школьная клумба: испытание солью</li><li>Нитраты на вашем столе</li><li>Что расскажут лишайники?</li><li>Верить ли пакету с семенами?</li><li>Срезать или выбросить?</li></ul><div style="height:14px"></div><h3>9 класс <span class="tag">4</span></h3><ul><li>Тяжёлый рюкзак</li><li>Сделай потише</li><li>Под облаками не сгоришь?</li><li>Сколько ложек в бутылке?</li></ul></div>
+   <div><h3>7–8 классы <span class="tag">8</span></h3><ul><li>Срок годности: бесконечность</li><li>Экологический дом: как сократить отходы</li><li>В поисках витамина C</li><li>Скрытая угроза для наших зубов</li><li>Разложение упаковочного материала</li><li>Темнота: друг молодёжи?</li><li>Нужна ли наша помощь?</li><li>Зелёные помощники</li></ul><div style="height:14px"></div><h3>8 класс <span class="tag">7</span></h3><ul><li>Живая еда</li><li>Как появились бездомные животные?</li><li>Можно ли жить без гаджетов?</li><li>Осознанный отдых в парках</li><li>Кто живёт в нашем водоёме?</li><li>Невидимое стекло</li><li>Клумба для шмеля</li></ul></div>
+  </div></section>
+ <section class="card sage"><h2>Проекты в карточках</h2>
+  <p>Для каждого проекта подготовлена карточка: цель, оборудование, этапы и рекомендации. Нажмите на карточку, чтобы открыть её крупно.</p>
+  <div class="gal-wrap"><button class="arr" id="gl" type="button" aria-label="Назад">‹</button>
+   <div class="gal" id="gal">
+    <a href="proj/salt.jpg" target="_blank" rel="noopener"><img src="proj/salt.jpg" alt="Карточка проекта «Школьная клумба: испытание солью»"></a>
+    <a href="proj/cats.jpg" target="_blank" rel="noopener"><img src="proj/cats.jpg" alt="Карточка проекта «Кошки и микробы»"></a>
+    <a href="proj/help.jpg" target="_blank" rel="noopener"><img src="proj/help.jpg" alt="Карточка проекта «Нужна ли наша помощь?»"></a>
+    <a href="proj/food.jpg" target="_blank" rel="noopener"><img src="proj/food.jpg" alt="Карточка проекта «Срок годности – бесконечность»"></a>
+    <a href="proj/ecohouse.jpg" target="_blank" rel="noopener"><img src="proj/ecohouse.jpg" alt="Карточка проекта «Экологический дом»"></a>
+    <a href="proj/nitrates.jpg" target="_blank" rel="noopener"><img src="proj/nitrates.jpg" alt="Карточка проекта «Нитраты на вашем столе»"></a>
+   </div><button class="arr" id="gr" type="button" aria-label="Вперёд">›</button></div></section>
+ <section class="card peach"><h2>Курс в Moodle</h2>
+  <p>Курс для педагогов, которые ведут проектную работу. В каждом проекте: аннотация, методические рекомендации, тест для учащихся и форум.</p>
+  <div class="shots">
+   <figure><img src="proj/moodle_org.jpg" alt="Организационно-методический раздел курса"><figcaption>Организационно-методический раздел</figcaption></figure>
+   <figure><img src="proj/moodle_dirs.jpg" alt="Проекты по направлениям"><figcaption>Проекты по направлениям</figcaption></figure>
+   <figure><img src="proj/moodle_proj.jpg" alt="Структура проекта в курсе"><figcaption>Структура одного проекта</figcaption></figure>
+   <figure><img src="proj/moodle_help.jpg" alt="Проект в курсе: аннотация, рекомендации, тест, форум"><figcaption>Аннотация, рекомендации, тест и форум</figcaption></figure>
+   <figure><img src="proj/moodle_instr.jpg" alt="Инструкция по работе с курсом"><figcaption>Инструкция по работе с курсом</figcaption></figure>
+  </div></section>
+</div>
+
+<div class="page" id="p-check">
+ <section class="card sage"><h2>Самоконтроль: тест</h2><p>Вопросы по материалам исследования. Результат появится сразу после выбора ответа.</p>
+  <div id="quizbox"></div><div class="score" id="score" aria-live="polite"></div></section>
+
+ <section class="card lav" id="la"><h2>Интерактивное задание: последовательность выращивания</h2>
+  <p>Задание на платформе LearningApps: нужно расставить этапы выращивания растения в правильном порядке.</p>
+  <iframe class="zo" src="https://learningapps.org/watch?app=4670913" title="Последовательность выращивания, LearningApps" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:520px;border:0;border-radius:18px;background:#fff;margin-bottom:16px" allowfullscreen></iframe>
+  <a class="btn" href="https://learningapps.org/view4670913" target="_blank" rel="noopener">Открыть задание на LearningApps</a></section>
+ <section class="card peach"><h2>Ситуации</h2><p>Определите, какой показатель компетенций мышления проявился.</p>
+  <div id="casebox"></div><div class="score" id="score2" aria-live="polite"></div></section>
+</div>
+
+<div class="page" id="p-research">
+ <section class="card lav"><h2>Объект, предмет и цель</h2>
+  <p><strong>Объект:</strong> процесс обучения биологии учащихся 7–9 классов учреждений общего среднего образования.</p>
+  <p><strong>Предмет:</strong> формирование компетенций мышления учащихся 7–9 классов в межпредметной исследовательской деятельности на уроках биологии.</p>
+  <p><strong>Цель:</strong> теоретически обосновать, разработать и апробировать методическую систему формирования компетенций мышления учащихся 7–9 классов средствами межпредметной исследовательской деятельности на уроках биологии. Экспериментальная проверка проведена в 7–8 классах.</p></section>
+ <section class="card pink"><h2>Задачи</h2>
+  <ul><li>Уточнить понятие «компетенции мышления» и раскрыть воспитательный потенциал научного познания.</li>
+  <li>Определить структуру, критерии, показатели и уровни сформированности компетенций мышления.</li>
+  <li>Выявить возможности биологии и межпредметной исследовательской деятельности.</li>
+  <li>Разработать методическую систему: комплекс проектов и диагностический инструментарий.</li>
+  <li>Проверить её эффективность в опытно-экспериментальной работе.</li></ul></section>
+ <section class="card sage"><h2>Гипотеза и методы</h2>
+  <p><strong>Гипотеза:</strong> если учащиеся 7–9 классов выполняют на уроках биологии межпредметные исследовательские проекты по разработанной методической системе, то распределение учащихся по уровням сформированности компетенций мышления смещается в сторону более высоких уровней сильнее, чем при обычной организации уроков.</p>
+  <p><strong>Теоретические методы:</strong> анализ нормативных документов, психолого-педагогической и методической литературы и учебной программы по биологии, обобщение педагогического опыта, моделирование.</p>
+  <p><strong>Эмпирические методы:</strong> педагогическое наблюдение, диагностическое кейс-задание, самооценка учащихся. Педагогический эксперимент включал констатирующий, формирующий и контрольный этапы. Результаты обработаны методами математической статистики: критерий χ² Пирсона, критерии Манна – Уитни и Вилкоксона.</p></section>
+ <section class="card peach"><h2>Новизна и значимость</h2>
+  <p>Компетенции мышления рассматриваются в единстве познавательной и воспитательной сторон. К пяти показателям, предложенным в прежних работах автора, добавлен шестой: прогноз последствий.</p>
+  <p>Разработан комплекс из 25 межпредметных исследовательских проектов для 7–9 классов. К ним подготовлены карточки, памятки ученика, лист наблюдения и диагностическое кейс-задание в двух вариантах.</p></section>
+ <section class="card peach" id="end"><h2>Выводы</h2>
+  <div class="fin">
+   <div><b>Структура</b>Три компонента компетенций мышления, шесть показателей и три уровня сформированности.</div>
+   <div><b>Система</b>Комплекс из 25 межпредметных проектов и диагностический инструментарий.</div>
+   <div><b>Эксперимент</b>Школа № 83 г. Минска, 89 учащихся 7–8 классов. В экспериментальной группе доля низкого уровня снизилась с 28,0 до 20,0%.</div>
+   <div><b>Итог</b>Положительная тенденция есть, но значимого превосходства над контрольной группой нет. Нужна большая выборка и 9 класс.</div></div></section>
+
+ <section class="card lav" id="refs"><h2>Основные источники</h2>
+  <p>Выдержка из списка использованных источников диссертации.</p>
+  <ol class="refs"><li>Зеленко, О. В. Национальная рамка универсальных компетенций обучающихся: основные термины и понятия / О. В. Зеленко, В. Ф. Русецкий, В. Г. Стуканов [и др.] // Веснік адукацыі. – 2025. – № 3. – С. 5–13.</li><li>Канашевич, Т. Н. PISA-2018 в Республике Беларусь. Естественнонаучная грамотность / Т. Н. Канашевич ; науч. ред. Г. С. Ковалева. – Минск : Нац. ин-т образования, 2021. – 61 с.</li><li>Обухов, А. С. Развитие исследовательской деятельности обучающихся / А. С. Обухов. – 2-е изд., перераб. и доп. – М. : Национальный книжный центр, 2015. – 280 с.</li><li>Савенков, А. И. Психологические основы исследовательского подхода к обучению : учеб. пособие / А. И. Савенков. – М. : Ось-89, 2006. – 480 с.</li><li>Полат, Е. С. Метод проектов: история и теория вопроса / Е. С. Полат // Школьные технологии. – 2006. – № 6. – С. 43–47.</li><li>Дьюи, Дж. Психология и педагогика мышления / Дж. Дьюи ; пер. с англ. Н. М. Никольской. – М. : Совершенство, 1997. – 208 с.</li><li>Халперн, Д. Психология критического мышления / Д. Халперн. – СПб. : Питер, 2000. – 503 с.</li><li>Леонтьев, А. Н. Деятельность. Сознание. Личность / А. Н. Леонтьев. – М. : Политиздат, 1975. – 304 с.</li><li>Боровик, А. А. Исследовательская деятельность как способ формирования естественнонаучной грамотности / А. А. Боровик, Ж. Э. Мазец // Біялогія і хімія. – 2025. – № 2. – С. 36–44.</li><li>Хуторской, А. В. Ключевые компетенции как компонент личностно-ориентированной парадигмы образования / А. В. Хуторской // Народное образование. – 2003. – № 2. – С. 58–64.</li></ol>
+  <p style="margin-top:16px">Учебная программа по биологии для 6–9 классов: <a href="https://www.adu.by/images/2025/08/12/Biologiya-6-9.pdf" target="_blank" rel="noopener">adu.by</a>.</p></section>
+</div>
+</main>
+
+<footer>Плиско Е. В. · БГПУ имени Максима Танка · HTML, CSS, JavaScript · Минск, 2026</footer>
+
+<script>
+const T=[
+ {q:"Сколько баллов можно набрать по всем шести показателям?",o:["6", "12", "18", "10"],ok:1,why:"Каждый показатель оценивается от 0 до 2 баллов, всего до 12."},
+ {q:"Сколько уровней сформированности компетенций мышления выделено?",o:["Два", "Четыре", "Три", "Пять"],ok:2,why:"Низкий, средний и высокий уровни."},
+ {q:"Какому уровню соответствует сумма 5–8 баллов?",o:["Низкому", "Высокому", "Среднему", "Такой суммы не бывает"],ok:2,why:"Низкий уровень: 0–4 балла, средний: 5–8, высокий: 9–12."},
+ {q:"Какой компонент включает опору на данные и прогноз последствий?",o:["Мотивационно-ценностный", "Операционный", "Рефлексивно-поведенческий"],ok:1,why:"Опора на данные и прогноз последствий относятся к операционному компоненту."},
+ {q:"Какой показатель относится к рефлексивно-поведенческому компоненту?",o:["Адресность результата", "Самостоятельность выбора", "Опора на данные", "Ответственность за свою часть работы"],ok:3,why:"Второй показатель этого компонента: рефлексия отношения."},
+ {q:"Сколько проектов входит в комплекс для 7–9 классов?",o:["15", "20", "25", "30"],ok:2,why:"Разработан комплекс из 25 межпредметных исследовательских проектов."},
+ {q:"Где размещено методическое сопровождение проектов?",o:["На сайте школы", "В системе дистанционного обучения Moodle", "В печатном сборнике", "На облачном диске учителя"],ok:1,why:"Материалы проектов размещены в Moodle."},
+ {q:"Для чего разработано диагностическое кейс-задание?",o:["Чтобы выставлять отметки в журнал", "Чтобы заменить проекты на уроках", "Чтобы сравнить экспериментальную и контрольную группы", "Чтобы оценить работу учителя"],ok:2,why:"Лист наблюдения применим только в экспериментальной группе, а кейс-задание даёт общий инструмент для обеих групп."},
+ {q:"Какой вывод сделан по результатам эксперимента?",o:["Экспериментальная группа значимо превзошла контрольную", "Выявлена положительная тенденция без значимого превосходства", "Уровни сформированности снизились", "Различия между группами не изучались"],ok:1,why:"В экспериментальной группе доля низкого уровня снизилась с 28,0 до 20,0%, но различия между группами не значимы."}
+];
+const C=[
+ {q:"Учащийся сам предложил условие опыта и объяснил, почему выбрал именно его. Какой показатель проявился?",o:["Опора на данные", "Рефлексия отношения", "Самостоятельность выбора", "Адресность результата"],ok:2,why:"Это самостоятельность выбора: ученик предлагает условие и может его объяснить."},
+ {q:"Группа подготовила памятку для сверстников и обсудила её с ними. Какой показатель проявился?",o:["Адресность результата", "Прогноз последствий", "Ответственность за свою часть", "Самостоятельность выбора"],ok:0,why:"Продукт проекта предназначен конкретному адресату и обсуждается с ним."},
+ {q:"В конце проекта ученик записал, что думал до проекта и что думает теперь. Какой показатель проявился?",o:["Рефлексия отношения", "Опора на данные", "Адресность результата"],ok:0,why:"Это рефлексия отношения, показатель рефлексивно-поведенческого компонента."}
+];
+function quiz(data,boxId,scId,label){
+ const box=document.getElementById(boxId),sc=document.getElementById(scId);let right=0,done=0;
+ function build(){box.innerHTML='';right=0;done=0;sc.textContent='';
+  data.forEach((x,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<h3>'+(i+1)+'. '+x.q+'</h3>';
+   const fb=document.createElement('p');fb.className='fb';
+   x.o.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.type='button';b.textContent=t;
+    b.onclick=()=>{const all=d.querySelectorAll('.opt');all.forEach(e=>e.disabled=true);
+     const good=j===x.ok;b.classList.add(good?'ok':'bad');if(!good)all[x.ok].classList.add('ok');
+     fb.textContent=(good?'Верно. ':'Неверно. ')+x.why;if(good)right++;done++;
+     if(done===data.length){sc.innerHTML='Результат: '+right+' из '+data.length+' <button class="reset" type="button">Ещё раз</button>';sc.querySelector('button').onclick=build}};
+    d.appendChild(b)});
+   d.appendChild(fb);box.appendChild(d)})}
+ build()}
+quiz(T,'quizbox','score');quiz(C,'casebox','score2');
+const gal=document.getElementById('gal');
+document.getElementById('gl').onclick=()=>gal.scrollBy({left:-420,behavior:'smooth'});
+document.getElementById('gr').onclick=()=>gal.scrollBy({left:420,behavior:'smooth'});
+const names=['home','work','module','check','research'];
+function route(){let h=(location.hash||'#home').slice(1);if(!names.includes(h))h='home';
+ names.forEach(n=>{document.getElementById('p-'+n).classList.toggle('on',n===h)});
+ document.querySelectorAll('.nav a.l').forEach(a=>a.classList.toggle('cur',a.dataset.p===h));
+ document.title=({home:'Главная',work:'Выпускная работа',module:'Учебный модуль',check:'Самоконтроль',research:'Исследование'})[h]+' · Мышление на уроках биологии';
+ window.scrollTo(0,0);
+ if(h==='module'){const b=document.getElementById('bars');b.classList.remove('on');setTimeout(()=>b.classList.add('on'),150)}}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
